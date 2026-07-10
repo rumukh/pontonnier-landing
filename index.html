@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://pontonnier.eu/">
   <link rel="icon" type="image/png" sizes="180x180" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="preload" as="image" href="/logo.png">
 
   <!-- Open Graph (Signal, WhatsApp, Slack, Facebook, LinkedIn, iMessage) -->
   <meta property="og:type" content="website">
@@ -34,7 +35,7 @@
     body { background: #010D1F; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
     #__bundler_loading { position: fixed; bottom: 20px; right: 20px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; color: #666; background: #fff; padding: 8px 14px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); z-index: 10000; }
     #__bundler_thumbnail { position: fixed; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #010D1F; z-index: 9999; }
-    #__bundler_thumbnail svg { width: 100%; height: 100%; object-fit: contain; }
+    #__bundler_thumbnail img { width: min(360px, 70vw); height: auto; display: block; }
     #__bundler_placeholder { color: #999; font-size: 14px; }
   </style>
   <noscript>
@@ -46,11 +47,7 @@
 </head>
 <body>
   <div id="__bundler_thumbnail">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="800" fill="#010D1F"></rect>
-    <path d="M520 300 h40 v90 c0 40 30 60 70 60 h60 c40 0 70 20 70 60 v90 h-40 v-80 c0-25-15-40-45-40 h-70 c-55 0-115-35-115-100 Z" fill="#2ED8EE"></path>
-    <text x="600" y="640" text-anchor="middle" fill="#2ED8EE" font-family="Jost, sans-serif" font-size="42" letter-spacing="14">PONTONNIER</text>
-  </svg>
+    <img src="/logo.png" alt="Pontonnier">
 </div>
   <div id="__bundler_loading">Unpacking...</div>
 
