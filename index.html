@@ -6,6 +6,7 @@
   <meta name="description" content="Pontonnier verifies the story behind a payment at the moment before the money moves — stopping authorised push payment (APP) scams and leaving a defensible record for every dispute.">
   <meta name="theme-color" content="#010D1F">
   <link rel="canonical" href="https://pontonnier.eu/">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="180x180" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <link rel="preload" as="image" href="/logo.png">
@@ -56,6 +57,9 @@
 document.addEventListener('DOMContentLoaded', async function() {
   const loading = document.getElementById('__bundler_loading');
   function setStatus(msg) { if (loading) loading.textContent = msg; }
+  const preservedHeadNodes = Array.from(document.head.querySelectorAll(
+    'title, meta[name="description"], meta[name="theme-color"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel*="icon"]'
+  )).map(function(node) { return node.cloneNode(true); });
 
   // Error sink persists across replaceWith since it's on window, not the DOM.
   window.addEventListener('error', function(e) {
@@ -164,6 +168,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     // createElement so they execute, awaiting onload for src scripts to
     // preserve ordering (React before ReactDOM before Babel before text/babel).
     const doc = new DOMParser().parseFromString(template, 'text/html');
+    for (const node of preservedHeadNodes) doc.head.appendChild(node);
     document.documentElement.replaceWith(doc.documentElement);
     const dead = Array.from(document.scripts);
     for (const old of dead) {
