@@ -135,6 +135,10 @@ document.addEventListener('DOMContentLoaded', async function() {
       'style-hover="background:#5fe6f6">Start the conversation',
       'style-hover="background:#5fe6f6;color:#010D1F">Start the conversation'
     );
+    template = template.replace(
+      'transition:background .2s,color .2s" style-hover="background:#2ED8EE;color:#010D1F">Start the conversation',
+      'transition:background .2s" style-hover="background:#2ED8EE;color:#010D1F;-webkit-text-fill-color:#010D1F">Start the conversation'
+    );
 
     // Strip integrity + crossorigin — blob URLs from a file:// document inherit
     // a null origin, so crossorigin forces a CORS fetch that SRI then rejects.
