@@ -131,6 +131,10 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     setStatus('Rendering...');
     for (const uuid of uuids) template = template.split(uuid).join(blobUrls[uuid]);
+    template = template.replace(
+      'style-hover="background:#5fe6f6">Start the conversation',
+      'style-hover="background:#5fe6f6;color:#010D1F">Start the conversation'
+    );
 
     // Strip integrity + crossorigin — blob URLs from a file:// document inherit
     // a null origin, so crossorigin forces a CORS fetch that SRI then rejects.
